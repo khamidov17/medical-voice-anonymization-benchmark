@@ -1,5 +1,7 @@
 # Medical Voice Anonymization Benchmark
 
+[![CI](https://github.com/khamidov17/medical-voice-anonymization-benchmark/actions/workflows/ci.yml/badge.svg)](https://github.com/khamidov17/medical-voice-anonymization-benchmark/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) ![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue)
+
 A benchmark for **speaker anonymization of multi-speaker clinical conversations**: real doctor-patient recordings plus controllable synthetic dialogs, evaluated for privacy (EER), intelligibility (WER / tcpWER), emotion preservation (UAR) and diarization (DER).
 
 ## Overview
