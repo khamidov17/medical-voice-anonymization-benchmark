@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install system audio library
+        run: sudo apt-get update && sudo apt-get install -y libsndfile1
+      - name: Install package and lightweight test dependencies
+        run: pip install -e '.[dev]' scipy pandas scikit-learn jiwer
+      - name: Run tests (GPU / torch tests excluded)
+        run: python -m pytest -q --deselect tests/test_anon_tse.py

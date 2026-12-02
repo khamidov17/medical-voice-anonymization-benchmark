@@ -125,7 +125,7 @@ class AVDLogisticCalibrator:
         try:
             from sklearn.linear_model import LogisticRegression
 
-            model = LogisticRegression(random_state=0, max_iter=1000, multi_class="auto")
+            model = LogisticRegression(random_state=0, max_iter=1000)
             model.fit(x, labels)
             return cls(
                 labels=sorted(set(labels)),
