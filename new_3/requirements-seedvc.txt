@@ -1,0 +1,10 @@
+# Seed-VC daemon glue extras. setup_seedvc.sh installs seed-vc's own
+# requirements.txt first, then forces a cu118 torch, then re-pins numpy LAST.
+# Keep numpy<2 — funasr / descript-audio-codec need the numpy 1.x ABI.
+numpy==1.26.4
+soundfile
+pyyaml
+hydra-core
+omegaconf
+# torch / torchaudio / transformers / etc. come from seed-vc's requirements.txt
+# (then overridden to cu118 by setup_seedvc.sh).

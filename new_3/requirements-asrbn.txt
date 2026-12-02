@@ -1,0 +1,10 @@
+# ASR-BN (deep-privacy/SA-toolkit) daemon venv.
+# Torch is pulled by the SA-toolkit hub repo on first torch.hub.load; pin to a
+# CUDA build matching the box if the default wheel mismatches the driver.
+torch
+torchaudio
+numpy
+scipy
+soundfile
+resampy
+kaldiio

@@ -1,0 +1,37 @@
+[project]
+name = "medical-bench"
+version = "0.1.0"
+description = "Benchmark for medical voice anonymization: synthetic TTS dialogs + multi-speaker anonymization + EER/UAR/WER/summary evaluation"
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.6",
+    # Phase 4 (Set B overlap) — pin tight enough that determinism claims hold.
+    # numpy: PCG64 + sample-int math is platform-stable on the pinned major.
+    # soundfile / pyloudnorm: WAV I/O + BS.1770 loudness; both pure Python wrt
+    # algorithmic determinism (libsndfile is the only native dep).
+    "numpy>=1.26,<3",
+    "pyloudnorm>=0.1.1,<1",
+    "soundfile>=0.12,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=4.1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/medical_bench"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

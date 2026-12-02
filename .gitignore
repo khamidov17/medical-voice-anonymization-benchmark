@@ -1,0 +1,37 @@
+__pycache__/
+*.pyc
+.venv*/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+.DS_Store
+
+# secrets
+.env
+.env.*
+*.key
+*.pem
+*credentials*
+
+# data, audio, models, outputs (never commit)
+data/
+third_party/
+outputs/
+logs/
+*.log
+*.wav
+*.flac
+*.mp3
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.csv
+*.jsonl
+*.zip
+*.tar.gz
+new_3/venvs/
+new_3/third_party/

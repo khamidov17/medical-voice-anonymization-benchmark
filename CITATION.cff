@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Medical Voice Anonymization Benchmark"
+type: software
+authors:
+  - alias: "khamidov17"
+repository-code: "https://github.com/khamidov17/medical-voice-anonymization-benchmark"
+license: MIT
+year: 2026

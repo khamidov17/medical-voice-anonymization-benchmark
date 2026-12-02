@@ -1,0 +1,29 @@
+# Evaluation and audio stack (core deps are in pyproject.toml).
+# Heavy components (CosyVoice, WeSep, DiariZen, dscore) are installed from their own repositories.
+pydantic>=2.6
+numpy>=1.26,<3
+scipy
+pandas
+scikit-learn
+matplotlib
+soundfile>=0.12,<1
+pyloudnorm>=0.1.1,<1
+librosa
+resampy
+torch
+torchaudio
+transformers
+huggingface_hub
+speechbrain
+pyannote.audio
+silero-vad
+jiwer
+meeteval
+rouge_score
+bert_score
+pystoi
+pesq
+hydra-core
+omegaconf
+hyperpyyaml
+pytest>=8.0
